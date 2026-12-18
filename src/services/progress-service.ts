@@ -1,5 +1,4 @@
-import { apiGet, apiPost, apiGetPaginated } from './api';
-import axios from 'axios';
+import { apiGet, apiPost, apiGetPaginated, getApiInstance } from './api';
 import type {
   Progress,
   ProgressSummary,
@@ -97,17 +96,10 @@ export const progressService = {
 
   // Delete user progress (admin)
   async deleteProgress(enrollmentId: string, userId: string): Promise<ApiResponse<void>> {
-    // Use apiPost as DELETE with body workaround since apiDelete doesn't support body
-    // Backend expects DELETE with body containing userId
-    const API_BASE_URL = import.meta.env.VITE_API_URL || "https://courses-api.alef-team.com/api/v1/";
-    const token = localStorage.getItem('admin_token');
-    
-    const response = await axios.delete(`${API_BASE_URL}dashboard/progress/${enrollmentId}`, {
+    // DELETE with a body (userId), through the shared instance so auth
+    // headers, the API URL and 401 handling match every other call.
+    const response = await getApiInstance().delete(`/dashboard/progress/${enrollmentId}`, {
       data: { userId },
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
     });
     return response.data;
   },
