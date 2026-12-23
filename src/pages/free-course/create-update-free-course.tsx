@@ -105,7 +105,7 @@ export default function CreateUpdateFreeCourse() {
     isActive: true,
     limit: 500,
   });
-  const { data: adminsData } = useAdmins({ isActive: true });
+  const { data: adminsData } = useAdmins({ isActive: true, limit: 100 });
 
   const createMutation = useCreateFreeCourse();
   const updateMutation = useUpdateFreeCourse();

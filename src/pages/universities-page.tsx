@@ -70,7 +70,6 @@ import {
   useUniversities,
   useCreateUniversity,
   useUpdateUniversity,
-  useDeleteUniversity,
   useHardDeleteUniversity,
   useUniversityStats,
 } from "@/hooks/use-universities";
@@ -147,9 +146,6 @@ export function UniversitiesPage() {
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [deleteUniversityId, setDeleteUniversityId] = useState<string>("");
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
-  const [hardDeleteUniversityId, setHardDeleteUniversityId] =
-    useState<string>("");
-  const [isHardDeleteDialogOpen, setIsHardDeleteDialogOpen] = useState(false);
 
   // Queries
   const {
@@ -168,8 +164,7 @@ export function UniversitiesPage() {
   // Mutations
   const createUniversityMutation = useCreateUniversity();
   const updateUniversityMutation = useUpdateUniversity();
-  const deleteUniversityMutation = useDeleteUniversity();
-  const hardDeleteUniversityMutation = useHardDeleteUniversity();
+  const deleteUniversityMutation = useHardDeleteUniversity();
 
   // Forms
   const createForm = useForm<CreateUniversityFormData>({
@@ -273,21 +268,6 @@ export function UniversitiesPage() {
     }
   };
 
-
-  const confirmHardDeleteUniversity = async () => {
-    try {
-      await hardDeleteUniversityMutation.mutateAsync(hardDeleteUniversityId);
-      toast.success("University permanently deleted!");
-      setIsHardDeleteDialogOpen(false);
-      setHardDeleteUniversityId("");
-    } catch (error) {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : "Failed to permanently delete university"
-      );
-    }
-  };
 
   const handleToggleUniversityStatus = async (
     universityId: string,
@@ -788,42 +768,18 @@ export function UniversitiesPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Delete University</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete this university? This action will
-              mark the university as inactive.
+              This will permanently delete the university and cannot be undone. A
+              university that is still in use cannot be deleted; set it to
+              inactive to hide it from students instead.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={confirmDeleteUniversity}
-              className="bg-orange-600 hover:bg-orange-700"
-            >
-              Delete
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-
-      {/* Hard Delete University Alert Dialog */}
-      <AlertDialog
-        open={isHardDeleteDialogOpen}
-        onOpenChange={setIsHardDeleteDialogOpen}
-      >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Permanently Delete University</AlertDialogTitle>
-            <AlertDialogDescription>
-              Are you sure you want to permanently delete this university? This
-              action cannot be undone and will remove all associated data.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={confirmHardDeleteUniversity}
               className="bg-red-600 hover:bg-red-700"
             >
-              Permanently Delete
+              Delete
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

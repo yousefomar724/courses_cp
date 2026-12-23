@@ -71,7 +71,6 @@ import {
   useFaculties,
   useCreateFaculty,
   useUpdateFaculty,
-  useDeleteFaculty,
   useHardDeleteFaculty,
   useFacultyStats,
 } from "@/hooks/use-faculties";
@@ -159,8 +158,6 @@ export function FacultiesPage() {
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [deleteFacultyId, setDeleteFacultyId] = useState<string>("");
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
-  const [hardDeleteFacultyId, setHardDeleteFacultyId] = useState<string>("");
-  const [isHardDeleteDialogOpen, setIsHardDeleteDialogOpen] = useState(false);
 
   // Queries
   const {
@@ -181,8 +178,7 @@ export function FacultiesPage() {
   // Mutations
   const createFacultyMutation = useCreateFaculty();
   const updateFacultyMutation = useUpdateFaculty();
-  const deleteFacultyMutation = useDeleteFaculty();
-  const hardDeleteFacultyMutation = useHardDeleteFaculty();
+  const deleteFacultyMutation = useHardDeleteFaculty();
 
   // Forms
   const createForm = useForm<CreateFacultyFormData>({
@@ -302,21 +298,6 @@ export function FacultiesPage() {
     }
   };
 
-
-  const confirmHardDeleteFaculty = async () => {
-    try {
-      await hardDeleteFacultyMutation.mutateAsync(hardDeleteFacultyId);
-      toast.success("Faculty permanently deleted!");
-      setIsHardDeleteDialogOpen(false);
-      setHardDeleteFacultyId("");
-    } catch (error) {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : "Failed to permanently delete faculty"
-      );
-    }
-  };
 
   const handleToggleFacultyStatus = async (
     facultyId: string,
@@ -969,42 +950,18 @@ export function FacultiesPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Delete Faculty</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete this faculty? This action will
-              mark the faculty as inactive.
+              This will permanently delete the faculty and cannot be undone. A
+              faculty that is still in use cannot be deleted; set it to
+              inactive to hide it from students instead.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={confirmDeleteFaculty}
-              className="bg-orange-600 hover:bg-orange-700"
-            >
-              Delete
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-
-      {/* Hard Delete Faculty Alert Dialog */}
-      <AlertDialog
-        open={isHardDeleteDialogOpen}
-        onOpenChange={setIsHardDeleteDialogOpen}
-      >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Permanently Delete Faculty</AlertDialogTitle>
-            <AlertDialogDescription>
-              Are you sure you want to permanently delete this faculty? This
-              action cannot be undone and will remove all associated data.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={confirmHardDeleteFaculty}
               className="bg-red-600 hover:bg-red-700"
             >
-              Permanently Delete
+              Delete
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

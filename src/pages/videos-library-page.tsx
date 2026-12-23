@@ -591,8 +591,8 @@ export function VideosLibraryPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Delete Video</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete "{selectedVideo?.name}"? This
-              action will mark the video as inactive.
+              Are you sure you want to delete "{selectedVideo?.name}"? A
+              video that is still used in a lesson or course cannot be deleted.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

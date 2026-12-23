@@ -56,6 +56,14 @@ export const createApiInstance = (): AxiosInstance => {
         // Redirect to login page
         window.location.href = "/login"
       }
+
+      // Show the reason the API gave instead of "Request failed with status code ..."
+      const apiMessage = (error.response?.data as { message?: unknown } | undefined)
+        ?.message
+      if (typeof apiMessage === "string" && apiMessage) {
+        error.message = apiMessage
+      }
+
       return Promise.reject(error)
     }
   )

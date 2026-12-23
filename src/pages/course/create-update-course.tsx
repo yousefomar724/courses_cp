@@ -164,7 +164,12 @@ export function CreateCourse() {
   // Queries
   const { data: courseData, isLoading: isLoadingCourse } = useCourse(id || "");
   const { data: facultiesData } = useFacultiesGroupedByUniversity();
-  const { data: adminsData } = useAdminsByRoleName("Instructor");
+  const { data: instructorsData } = useAdminsByRoleName("Instructor");
+  const { data: superAdminsData } = useAdminsByRoleName("SuperAdmin");
+  const instructors = [
+    ...(instructorsData?.data ?? []),
+    ...(superAdminsData?.data ?? []),
+  ].filter((admin) => admin.isActive);
   const { data: videosData } = useVideosForSelect("course");
   console.log("videosData", videosData);
   // Mutations
@@ -746,7 +751,7 @@ export function CreateCourse() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {adminsData?.data?.map((admin) => (
+                          {instructors.map((admin) => (
                             <SelectItem key={admin._id} value={admin._id}>
                               {admin.userName} ({admin.email})
                             </SelectItem>
