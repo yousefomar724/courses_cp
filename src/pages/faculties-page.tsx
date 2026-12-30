@@ -239,7 +239,7 @@ export function FacultiesPage() {
       };
 
       await createFacultyMutation.mutateAsync(processedData);
-      toast.success("Faculty created successfully!");
+      toast.success("Faculty created successfully");
       setIsCreateDialogOpen(false);
       createForm.reset();
     } catch (error) {
@@ -269,7 +269,7 @@ export function FacultiesPage() {
         id: editingFaculty._id,
         data: processedData,
       });
-      toast.success("Faculty updated successfully!");
+      toast.success("Faculty updated successfully");
       setIsEditDialogOpen(false);
       setEditingFaculty(null);
       updateForm.reset();
@@ -288,7 +288,7 @@ export function FacultiesPage() {
   const confirmDeleteFaculty = async () => {
     try {
       await deleteFacultyMutation.mutateAsync(deleteFacultyId);
-      toast.success("Faculty deleted successfully!");
+      toast.success("Faculty deleted successfully");
       setIsDeleteDialogOpen(false);
       setDeleteFacultyId("");
     } catch (error) {
@@ -309,7 +309,7 @@ export function FacultiesPage() {
         data: { isActive: !currentStatus },
       });
       toast.success(
-        `Faculty ${!currentStatus ? "activated" : "deactivated"} successfully!`
+        `Faculty ${!currentStatus ? "activated" : "deactivated"} successfully`
       );
     } catch (error) {
       toast.error(
@@ -402,7 +402,7 @@ export function FacultiesPage() {
               <DialogHeader>
                 <DialogTitle>Create New Faculty</DialogTitle>
                 <DialogDescription>
-                  Create a new faculty with multilingual support.
+                  Add a faculty with its name in English, Arabic and Hebrew.
                 </DialogDescription>
               </DialogHeader>
               <Form {...createForm}>
@@ -806,7 +806,7 @@ export function FacultiesPage() {
           <DialogHeader>
             <DialogTitle>Edit Faculty</DialogTitle>
             <DialogDescription>
-              Update faculty information and multilingual names.
+              Update the faculty and its name in each language.
             </DialogDescription>
           </DialogHeader>
           <Form {...updateForm}>

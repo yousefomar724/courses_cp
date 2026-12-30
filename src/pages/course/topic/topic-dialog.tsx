@@ -127,7 +127,7 @@ export function TopicDialog({
           id: topicId!,
           data: updateData,
         });
-        toast.success("Topic updated successfully!");
+        toast.success("Topic updated successfully");
       } else {
         const createData: CreateTopicInput = {
           name: {
@@ -140,7 +140,7 @@ export function TopicDialog({
           courseId,
         };
         await createTopicMutation.mutateAsync(createData);
-        toast.success("Topic created successfully!");
+        toast.success("Topic created successfully");
       }
 
       onOpenChange(false);

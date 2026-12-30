@@ -153,7 +153,7 @@ export function UsersPage() {
 
     try {
       await updateUserMutation.mutateAsync({ id: editingUser._id, data });
-      toast.success("User updated successfully!");
+      toast.success("User updated successfully");
       setIsEditDialogOpen(false);
       setEditingUser(null);
       updateForm.reset();
@@ -172,7 +172,7 @@ export function UsersPage() {
   const confirmDeleteUser = async () => {
     try {
       await deleteUserMutation.mutateAsync(deleteUserId);
-      toast.success("User deleted successfully!");
+      toast.success("User deleted successfully");
       setIsDeleteDialogOpen(false);
       setDeleteUserId("");
     } catch (error) {
@@ -192,7 +192,7 @@ export function UsersPage() {
         blocked: !currentStatus,
       });
       toast.success(
-        `User ${!currentStatus ? "blocked" : "unblocked"} successfully!`
+        `User ${!currentStatus ? "blocked" : "unblocked"} successfully`
       );
     } catch (error) {
       toast.error(
@@ -231,7 +231,7 @@ export function UsersPage() {
         id: viewingDevicesUser._id,
         deviceId: removeDeviceId,
       });
-      toast.success("Device removed successfully!");
+      toast.success("Device removed successfully");
       setIsRemoveDeviceDialogOpen(false);
       setRemoveDeviceId("");
     } catch (error) {
@@ -279,7 +279,7 @@ export function UsersPage() {
         <div>
           <h1 className="text-3xl font-bold">User Management</h1>
           <p className="text-gray-600">
-            Manage student accounts and their enrollments.
+            Manage student accounts and their information.
           </p>
         </div>
       </div>
@@ -755,8 +755,8 @@ export function UsersPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Remove Device</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to remove this device? The user will need to
-              re-authenticate on this device.
+              Are you sure you want to remove this device? The user will have to
+              sign in again on it.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

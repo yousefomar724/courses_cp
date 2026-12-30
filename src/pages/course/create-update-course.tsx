@@ -337,10 +337,10 @@ export function CreateCourse() {
 
       if (isEditing && id) {
         await updateCourseMutation.mutateAsync({ id, data: processedData });
-        toast.success("Course updated successfully!");
+        toast.success("Course updated successfully");
       } else {
         await createCourseMutation.mutateAsync(processedData);
-        toast.success("Course created successfully!");
+        toast.success("Course created successfully");
       }
       navigate("/dashboard/courses");
     } catch (error) {
@@ -415,7 +415,7 @@ export function CreateCourse() {
           <p className="text-gray-600">
             {isEditing
               ? "Update course information and settings."
-              : "Create a new course with multilingual support."}
+              : "Add a course with its texts in English, Arabic and Hebrew."}
           </p>
         </div>
         <div className="flex justify-between items-center gap-4">

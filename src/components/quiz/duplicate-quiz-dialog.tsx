@@ -40,7 +40,7 @@ const duplicateQuizSchema = z.object({
   quizType: z.enum(["course", "topic", "lesson", "freeCourse", "section"], {
     required_error: "Quiz type is required",
   }),
-  entityId: z.string().min(1, "Entity is required"),
+  entityId: z.string().min(1, "Please choose where to attach the quiz"),
   newTitle: z
     .object({
       en: z.string().optional(),
@@ -169,7 +169,7 @@ export function DuplicateQuizDialog({
             Duplicate Quiz
           </DialogTitle>
           <DialogDescription>
-            Create a copy of this quiz and attach it to a different entity.
+            Create a copy of this quiz and attach it to another course, topic, lesson or section.
             {quiz && (
               <span className="block mt-2 text-sm font-medium text-foreground">
                 Source Quiz: {typeof quiz.title === "string" ? quiz.title : quiz.title?.en}

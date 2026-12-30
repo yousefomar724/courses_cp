@@ -89,8 +89,8 @@ const createAdminSchema = z.object({
       /^[a-zA-Z0-9._-]+$/,
       "Username can only contain letters, numbers, dots, hyphens, and underscores"
     )
-    .regex(/^[a-zA-Z0-9]/, "Username must start with alphanumeric character")
-    .regex(/[a-zA-Z0-9]$/, "Username must end with alphanumeric character"),
+    .regex(/^[a-zA-Z0-9]/, "Username must start with a letter or number")
+    .regex(/[a-zA-Z0-9]$/, "Username must end with a letter or number"),
   email: z.string().email("Please provide a valid email address"),
   password: z
     .string()
@@ -112,8 +112,8 @@ const updateAdminSchema = z.object({
       /^[a-zA-Z0-9._-]+$/,
       "Username can only contain letters, numbers, dots, hyphens, and underscores"
     )
-    .regex(/^[a-zA-Z0-9]/, "Username must start with alphanumeric character")
-    .regex(/[a-zA-Z0-9]$/, "Username must end with alphanumeric character"),
+    .regex(/^[a-zA-Z0-9]/, "Username must start with a letter or number")
+    .regex(/[a-zA-Z0-9]$/, "Username must end with a letter or number"),
   email: z.string().email("Please provide a valid email address"),
   roleId: z.string().min(1, "Role is required"),
   phone: z.string().optional(),
@@ -200,7 +200,7 @@ export function AdminsPage() {
   const handleCreateAdmin = async (data: CreateAdminFormData) => {
     try {
       await createAdminMutation.mutateAsync(data);
-      toast.success("Admin created successfully!");
+      toast.success("Admin created successfully");
       setIsCreateDialogOpen(false);
       createForm.reset();
     } catch (error) {
@@ -213,7 +213,7 @@ export function AdminsPage() {
 
     try {
       await updateAdminMutation.mutateAsync({ id: editingAdmin._id, data });
-      toast.success("Admin updated successfully!");
+      toast.success("Admin updated successfully");
       setIsEditDialogOpen(false);
       setEditingAdmin(null);
       updateForm.reset();
@@ -230,7 +230,7 @@ export function AdminsPage() {
   const confirmDeleteAdmin = async () => {
     try {
       await deleteAdminMutation.mutateAsync(deleteAdminId);
-      toast.success("Admin deleted successfully!");
+      toast.success("Admin deleted successfully");
       setIsDeleteDialogOpen(false);
       setDeleteAdminId("");
     } catch (error) {
@@ -248,7 +248,7 @@ export function AdminsPage() {
         data: { isActive: !currentStatus },
       });
       toast.success(
-        `Admin ${!currentStatus ? "activated" : "deactivated"} successfully!`
+        `Admin ${!currentStatus ? "activated" : "deactivated"} successfully`
       );
     } catch (error) {
       toast.error(
@@ -274,7 +274,7 @@ export function AdminsPage() {
         id: passwordAdminId,
         password: data.newPassword,
       });
-      toast.success("Password updated successfully!");
+      toast.success("Password updated successfully");
       setIsPasswordDialogOpen(false);
       setPasswordAdminId("");
       passwordForm.reset();

@@ -87,7 +87,7 @@ export function CoursesPage() {
   const confirmDeleteCourse = async () => {
     try {
       await deleteCourseMutation.mutateAsync(deleteCourseId)
-      toast.success("Course deleted successfully!")
+      toast.success("Course deleted successfully")
       setIsDeleteDialogOpen(false)
       setDeleteCourseId("")
     } catch (error) {
@@ -107,7 +107,7 @@ export function CoursesPage() {
         isActive: !currentStatus,
       })
       toast.success(
-        `Course ${!currentStatus ? "activated" : "deactivated"} successfully!`
+        `Course ${!currentStatus ? "activated" : "deactivated"} successfully`
       )
     } catch (error) {
       toast.error(

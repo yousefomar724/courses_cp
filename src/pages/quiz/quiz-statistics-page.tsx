@@ -75,7 +75,7 @@ export function QuizStatisticsPage() {
             <CardContent>
               <div className="text-2xl font-bold">{statistics.totalAttempts || 0}</div>
               <p className="text-xs text-muted-foreground">
-                {statistics.totalUsers || 0} unique users
+                {statistics.totalUsers || 0} users
               </p>
             </CardContent>
           </Card>
@@ -106,7 +106,7 @@ export function QuizStatisticsPage() {
                 {statistics.passRate?.toFixed(1) || 0}%
               </div>
               <p className="text-xs text-muted-foreground">
-                {statistics.passedUsers || 0} passed users
+                {statistics.passedUsers || 0} users passed
               </p>
             </CardContent>
           </Card>
@@ -144,11 +144,11 @@ export function QuizStatisticsPage() {
                 <Badge variant="default">{statistics.totalUsers || 0}</Badge>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-sm text-gray-600">Passed Users</span>
+                <span className="text-sm text-gray-600">Users Who Passed</span>
                 <Badge variant="default">{statistics.passedUsers || 0}</Badge>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-sm text-gray-600">Failed Users</span>
+                <span className="text-sm text-gray-600">Users Who Did Not Pass</span>
                 <Badge variant="destructive">{statistics.failedUsers || 0}</Badge>
               </div>
               <div className="flex justify-between items-center">

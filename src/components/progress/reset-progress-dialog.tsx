@@ -73,11 +73,11 @@ export function ResetProgressDialog({
             <AlertDescription>
               <strong>Warning:</strong> This will:
               <ul className="list-disc list-inside mt-2 space-y-1 text-sm">
-                <li>Reset all lesson completion status</li>
-                <li>Clear all video watch progress</li>
-                <li>Reset time spent to zero</li>
-                <li>Remove course completion status</li>
-                <li>Preserve enrollment data</li>
+                <li>Mark all lessons as not completed</li>
+                <li>Clear all video progress</li>
+                <li>Set the time spent to zero</li>
+                <li>Mark the course as not completed</li>
+                <li>Keep the enrollment as it is</li>
               </ul>
             </AlertDescription>
           </Alert>

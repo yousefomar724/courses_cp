@@ -299,7 +299,7 @@ export function RolesPage() {
         name: data.name,
         permissions: data.permissions || [],
       });
-      toast.success("Role created successfully!");
+      toast.success("Role created successfully");
       setIsCreateDialogOpen(false);
       createForm.reset();
     } catch (error) {
@@ -314,7 +314,7 @@ export function RolesPage() {
 
     try {
       await updateRoleMutation.mutateAsync({ id: editingRole._id, data });
-      toast.success("Role updated successfully!");
+      toast.success("Role updated successfully");
       setIsEditDialogOpen(false);
       setEditingRole(null);
       updateForm.reset();
@@ -328,7 +328,7 @@ export function RolesPage() {
   const handleDeleteRole = async (roleId: string) => {
     try {
       await hardDeleteRoleMutation.mutateAsync(roleId);
-      toast.success("Role deleted permanently!");
+      toast.success("Role deleted permanently");
     } catch (error) {
       toast.error(
         error instanceof Error ? error.message : "Failed to delete role"
@@ -346,7 +346,7 @@ export function RolesPage() {
         data: { isActive: !currentStatus },
       });
       toast.success(
-        `Role ${!currentStatus ? "activated" : "deactivated"} successfully!`
+        `Role ${!currentStatus ? "activated" : "deactivated"} successfully`
       );
     } catch (error) {
       toast.error(

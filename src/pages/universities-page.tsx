@@ -211,7 +211,7 @@ export function UniversitiesPage() {
       };
 
       await createUniversityMutation.mutateAsync(processedData);
-      toast.success("University created successfully!");
+      toast.success("University created successfully");
       setIsCreateDialogOpen(false);
       createForm.reset();
     } catch (error) {
@@ -239,7 +239,7 @@ export function UniversitiesPage() {
         id: editingUniversity._id,
         data: processedData,
       });
-      toast.success("University updated successfully!");
+      toast.success("University updated successfully");
       setIsEditDialogOpen(false);
       setEditingUniversity(null);
       updateForm.reset();
@@ -258,7 +258,7 @@ export function UniversitiesPage() {
   const confirmDeleteUniversity = async () => {
     try {
       await deleteUniversityMutation.mutateAsync(deleteUniversityId);
-      toast.success("University deleted successfully!");
+      toast.success("University deleted successfully");
       setIsDeleteDialogOpen(false);
       setDeleteUniversityId("");
     } catch (error) {
@@ -281,7 +281,7 @@ export function UniversitiesPage() {
       toast.success(
         `University ${
           !currentStatus ? "activated" : "deactivated"
-        } successfully!`
+        } successfully`
       );
     } catch (error) {
       toast.error(
@@ -362,7 +362,7 @@ export function UniversitiesPage() {
               <DialogHeader>
                 <DialogTitle>Create New University</DialogTitle>
                 <DialogDescription>
-                  Create a new university with multilingual support.
+                  Add a university with its name in English, Arabic and Hebrew.
                 </DialogDescription>
               </DialogHeader>
               <Form {...createForm}>
@@ -490,7 +490,7 @@ export function UniversitiesPage() {
         <CardHeader>
           <CardTitle>Universities</CardTitle>
           <CardDescription>
-            Manage universities and their multilingual information.
+            Manage universities and their names in each language.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -681,7 +681,7 @@ export function UniversitiesPage() {
           <DialogHeader>
             <DialogTitle>Edit University</DialogTitle>
             <DialogDescription>
-              Update university information and multilingual names.
+              Update the university and its name in each language.
             </DialogDescription>
           </DialogHeader>
           <Form {...updateForm}>

@@ -54,7 +54,7 @@ const uploadVideoSchema = z.object({
       .or(z.literal("")),
   }),
   entityType: z.enum(["lesson", "course"], {
-    required_error: "Entity type is required",
+    required_error: "Please choose where the video is used",
   }),
 });
 
@@ -164,7 +164,7 @@ export function UploadVideoDialog({
       });
 
       setUploadStatus("completed");
-      toast.success("Video uploaded successfully!");
+      toast.success("Video uploaded successfully");
 
       if (onVideoUploaded) {
         onVideoUploaded();
@@ -268,14 +268,14 @@ export function UploadVideoDialog({
               name="entityType"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Entity Type *</FormLabel>
+                  <FormLabel>Used in *</FormLabel>
                   <Select
                     onValueChange={field.onChange}
                     defaultValue={field.value}
                   >
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select entity type" />
+                        <SelectValue placeholder="Select where it is used" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>

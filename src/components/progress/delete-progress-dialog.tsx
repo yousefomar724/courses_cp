@@ -53,7 +53,7 @@ export function DeleteProgressDialog({
             Delete Progress
           </DialogTitle>
           <DialogDescription>
-            This will permanently delete progress data for this user.
+            This will delete the user&apos;s progress in this course.
           </DialogDescription>
         </DialogHeader>
 
@@ -63,10 +63,9 @@ export function DeleteProgressDialog({
             <AlertDescription>
               <strong>Warning:</strong> This action cannot be undone.
               <ul className="list-disc list-inside mt-2 space-y-1 text-sm">
-                <li>All progress data will be soft-deleted</li>
-                <li>Data will be retained for audit purposes</li>
-                <li>User will no longer see this progress</li>
-                <li>Enrollment record will remain active</li>
+                <li>The user will no longer see this progress</li>
+                <li>A copy is kept in the system records</li>
+                <li>The enrollment will stay active</li>
               </ul>
             </AlertDescription>
           </Alert>

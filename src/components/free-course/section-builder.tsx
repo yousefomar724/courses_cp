@@ -344,7 +344,8 @@ export function SectionBuilder({ sections, onChange }: SectionBuilderProps) {
                         {section.title.en || "Untitled Section"}
                       </span>
                       <Badge variant="secondary" className="ml-auto">
-                        {section.contentItems.length} items
+                        {section.contentItems.length}{" "}
+                        {section.contentItems.length === 1 ? "item" : "items"}
                       </Badge>
                       {!section.isVisible && (
                         <Badge variant="destructive">Hidden</Badge>

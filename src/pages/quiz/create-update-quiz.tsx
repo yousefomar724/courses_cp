@@ -70,7 +70,7 @@ const quizSchema = z
       return !!data.entityId;
     },
     {
-      message: "Please select an entity",
+      message: "Please choose where to attach the quiz",
       path: ["entityId"],
     }
   );
@@ -669,7 +669,7 @@ export function CreateUpdateQuiz() {
                   name="entityId"
                   render={({ field }) => {
                     let isDisabled = !quizType;
-                    let placeholder = `Select ${quizType || "entity"}`;
+                    let placeholder = `Select ${quizType || "item"}`;
 
                     // Disable if parent selections are required but not made
                     if (quizType === "topic" && !selectedCourseId) {
@@ -699,7 +699,7 @@ export function CreateUpdateQuiz() {
                             ? "Select Section"
                             : quizType === "course"
                             ? "Select Course"
-                            : "Select Entity"}{" "}
+                            : "Attach To"}{" "}
                           *
                         </FormLabel>
                         <Select

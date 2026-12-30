@@ -454,7 +454,8 @@ export function ViewContentItemDialog({
                     </p>
                     {quizData.data.questions && (
                       <p className="text-sm text-muted-foreground mt-1">
-                        {quizData.data.questions.length} questions
+                        {quizData.data.questions.length}{" "}
+                        {quizData.data.questions.length === 1 ? "question" : "questions"}
                       </p>
                     )}
                     {quizData.data.passingScore && (

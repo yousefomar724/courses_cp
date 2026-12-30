@@ -274,7 +274,7 @@ export function CreateUpdateLesson() {
           data: lessonData,
         });
 
-        toast.success("Lesson updated successfully!");
+        toast.success("Lesson updated successfully");
       } else {
         // Create lesson
         const lessonData: CreateLessonInput = {
@@ -298,7 +298,7 @@ export function CreateUpdateLesson() {
 
         await createLessonMutation.mutateAsync(lessonData);
 
-        toast.success("Lesson created successfully!");
+        toast.success("Lesson created successfully");
       }
 
       navigate(`/dashboard/courses/${courseId}/topics/${topicId}/lessons`);

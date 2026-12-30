@@ -51,7 +51,7 @@ export function LoginPage() {
         : { userName: data.login, password: data.password }
 
       await login(credentials)
-      toast.success("Login successful!")
+      toast.success("Signed in successfully")
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Login failed")
     }

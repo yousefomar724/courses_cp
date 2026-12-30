@@ -102,7 +102,7 @@ export function useCreateVideoLibrary() {
       queryClient.invalidateQueries({ queryKey: videoLibraryKeys.all });
     },
     onError: (error: Error) => {
-      toast.error(`Failed to create video library: ${error.message}`);
+      toast.error(`Failed to save video: ${error.message}`);
     },
   });
 }
@@ -118,14 +118,14 @@ export function useUpdateVideoLibrary() {
       params?: { language?: 'en' | 'ar' | 'he' | 'all' };
     }) => videoLibraryService.updateVideoLibrary(id, data, params),
     onSuccess: (_, variables) => {
-      toast.success('Video library updated successfully!');
+      toast.success('Video updated successfully');
       // Invalidate and refetch related queries
       queryClient.invalidateQueries({ queryKey: videoLibraryKeys.lists() });
       queryClient.invalidateQueries({ queryKey: videoLibraryKeys.detail(variables.id) });
       queryClient.invalidateQueries({ queryKey: videoLibraryKeys.all });
     },
     onError: (error: Error) => {
-      toast.error(`Failed to update video library: ${error.message}`);
+      toast.error(`Failed to update video: ${error.message}`);
     },
   });
 }
@@ -140,14 +140,14 @@ export function useSoftDeleteVideoLibrary() {
       params?: { language?: 'en' | 'ar' | 'he' | 'all' };
     }) => videoLibraryService.softDeleteVideoLibrary(id, params),
     onSuccess: (_, variables) => {
-      toast.success('Video library deleted successfully!');
+      toast.success('Video deleted successfully');
       // Invalidate and refetch related queries
       queryClient.invalidateQueries({ queryKey: videoLibraryKeys.lists() });
       queryClient.invalidateQueries({ queryKey: videoLibraryKeys.detail(variables.id) });
       queryClient.invalidateQueries({ queryKey: videoLibraryKeys.all });
     },
     onError: (error: Error) => {
-      toast.error(`Failed to delete video library: ${error.message}`);
+      toast.error(`Failed to delete video: ${error.message}`);
     },
   });
 }
@@ -159,13 +159,13 @@ export function useHardDeleteVideoLibrary() {
   return useMutation({
     mutationFn: (id: string) => videoLibraryService.hardDeleteVideoLibrary(id),
     onSuccess: () => {
-      toast.success('Video library permanently deleted!');
+      toast.success('Video permanently deleted!');
       // Invalidate and refetch video library queries
       queryClient.invalidateQueries({ queryKey: videoLibraryKeys.lists() });
       queryClient.invalidateQueries({ queryKey: videoLibraryKeys.all });
     },
     onError: (error: Error) => {
-      toast.error(`Failed to permanently delete video library: ${error.message}`);
+      toast.error(`Failed to permanently delete video: ${error.message}`);
     },
   });
 }

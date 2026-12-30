@@ -96,7 +96,7 @@ const navigation = [
     permission: "read_quizzes",
   },
   {
-    name: "Videos Library",
+    name: "Video Library",
     href: "/dashboard/videos-library",
     icon: Video,
     permission: "read_video_library",

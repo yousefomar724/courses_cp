@@ -263,7 +263,7 @@ export function TopicsPage() {
   const confirmDeleteTopic = async () => {
     try {
       await deleteTopicMutation.mutateAsync(deleteTopicId);
-      toast.success("Topic deleted successfully!");
+      toast.success("Topic deleted successfully");
       setIsDeleteDialogOpen(false);
       setDeleteTopicId("");
     } catch (error) {
@@ -283,7 +283,7 @@ export function TopicsPage() {
         isActive: !currentStatus,
       });
       toast.success(
-        `Topic ${!currentStatus ? "activated" : "deactivated"} successfully!`
+        `Topic ${!currentStatus ? "activated" : "deactivated"} successfully`
       );
     } catch (error) {
       toast.error(
@@ -353,7 +353,7 @@ export function TopicsPage() {
             courseId: courseId!,
             data: { topicOrders },
           });
-          toast.success("Topics reordered successfully!");
+          toast.success("Topics reordered successfully");
         } catch (error) {
           toast.error(
             error instanceof Error ? error.message : "Failed to reorder topics"

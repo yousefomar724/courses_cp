@@ -324,7 +324,7 @@ export function VideosLibraryPage() {
               onValueChange={(value) => handleFilterChange("entityType", value)}
             >
               <SelectTrigger className="w-full md:w-[180px]">
-                <SelectValue placeholder="Entity Type" />
+                <SelectValue placeholder="Used in" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Types</SelectItem>
@@ -354,7 +354,7 @@ export function VideosLibraryPage() {
       <Card>
         <CardHeader>
           <CardTitle>Videos</CardTitle>
-          <CardDescription>Manage your video library files</CardDescription>
+          <CardDescription>Manage the videos in your library</CardDescription>
         </CardHeader>
         <CardContent>
           {videosData?.data?.docs?.length === 0 ? (
@@ -386,7 +386,7 @@ export function VideosLibraryPage() {
                   <TableRow>
                     <TableHead>Name</TableHead>
                     <TableHead>Type</TableHead>
-                    <TableHead>Entity Type</TableHead>
+                    <TableHead>Used in</TableHead>
                     <TableHead>Size</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead>Uploaded By</TableHead>
@@ -562,7 +562,7 @@ export function VideosLibraryPage() {
                     : "Unknown"}
                 </div>
                 <div>
-                  <strong>Entity Type:</strong> {selectedVideo?.entityType}
+                  <strong>Used in:</strong> {selectedVideo?.entityType}
                 </div>
                 <div>
                   <strong>Created:</strong>{" "}

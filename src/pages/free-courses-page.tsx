@@ -105,7 +105,7 @@ export default function FreeCoursesPage() {
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Free Courses</h1>
           <p className="text-muted-foreground">
-            Manage university-specific free courses (Moodle-like)
+            Manage the free Moodle+ courses of each university
           </p>
         </div>
         {canCreate && (

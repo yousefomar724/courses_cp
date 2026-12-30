@@ -253,7 +253,7 @@ export function LessonsPage() {
   const confirmDeleteLesson = async () => {
     try {
       await deleteLessonMutation.mutateAsync(deleteLessonId);
-      toast.success("Lesson deleted successfully!");
+      toast.success("Lesson deleted successfully");
       setIsDeleteDialogOpen(false);
       setDeleteLessonId("");
     } catch (error) {
@@ -273,7 +273,7 @@ export function LessonsPage() {
         isActive: !currentStatus,
       });
       toast.success(
-        `Lesson ${!currentStatus ? "activated" : "deactivated"} successfully!`
+        `Lesson ${!currentStatus ? "activated" : "deactivated"} successfully`
       );
     } catch (error) {
       toast.error(
@@ -337,7 +337,7 @@ export function LessonsPage() {
             topicId: topicId!,
             data: { reorderData },
           });
-          toast.success("Lessons reordered successfully!");
+          toast.success("Lessons reordered successfully");
         } catch (error) {
           toast.error(
             error instanceof Error ? error.message : "Failed to reorder lessons"

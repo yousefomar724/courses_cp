@@ -54,7 +54,7 @@ export function useCreateAttachedFile() {
       queryClient.invalidateQueries({ 
         queryKey: ["attached-files-stats", variables.entityType, variables.entityId] 
       });
-      toast.success("File attached successfully!");
+      toast.success("File attached successfully");
     },
     onError: (error) => {
       toast.error(error instanceof Error ? error.message : "Failed to attach file");
@@ -79,7 +79,7 @@ export function useUpdateAttachedFile() {
           queryKey: ["attached-files", file.entityType, file.entityId] 
         });
       }
-      toast.success("File updated successfully!");
+      toast.success("File updated successfully");
     },
     onError: (error) => {
       toast.error(error instanceof Error ? error.message : "Failed to update file");
@@ -98,7 +98,7 @@ export function useDeleteAttachedFile() {
       queryClient.invalidateQueries({ queryKey: ["attached-files"] });
       queryClient.invalidateQueries({ queryKey: ["attached-files-stats"] });
       queryClient.invalidateQueries({ queryKey: ["attached-file", fileId] });
-      toast.success("File deleted successfully!");
+      toast.success("File deleted successfully");
     },
     onError: (error) => {
       toast.error(error instanceof Error ? error.message : "Failed to delete file");

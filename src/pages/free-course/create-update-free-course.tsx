@@ -211,10 +211,10 @@ export default function CreateUpdateFreeCourse() {
 
       if (isEditMode && id) {
         await updateMutation.mutateAsync({ id, data: payload });
-        toast.success("Free course updated successfully!");
+        toast.success("Free course updated successfully");
       } else {
         await createMutation.mutateAsync(payload);
-        toast.success("Free course created successfully!");
+        toast.success("Free course created successfully");
       }
 
       navigate("/dashboard/free-courses");
@@ -602,7 +602,7 @@ export default function CreateUpdateFreeCourse() {
               <CardContent className="pt-6">
                 <div className="text-center space-y-4">
                   <p className="text-muted-foreground">
-                    Sections are now managed separately for better organization.
+                    Add and edit the course sections on their own page.
                   </p>
                   <Link to={`/dashboard/free-courses/${id}/sections`}>
                     <Button variant="outline">Manage Sections</Button>
