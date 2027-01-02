@@ -461,6 +461,7 @@ export interface Lesson {
   main_recording_url: string | { id: string; name: string; videoUrl: string }
   recording_gvo_url?: string | { id: string; name: string; videoUrl: string }
   recording_vvt_url?: string | { id: string; name: string; videoUrl: string }
+  order: number
   isActive: boolean
   createdAt: Date
   updatedAt: Date

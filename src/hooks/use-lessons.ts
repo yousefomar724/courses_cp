@@ -1,10 +1,13 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import { lessonService } from "@/services/lesson-service"
+import { reorderCachedList } from "@/lib/reorder"
 import type {
   CreateLessonInput,
   UpdateLessonInput,
   ReorderLessonsInput,
+  PaginatedResponse,
   PaginationParams,
+  Lesson,
 } from "@/types/api"
 
 // Query keys
@@ -193,7 +196,25 @@ export const useReorderLessons = () => {
       topicId: string
       data: ReorderLessonsInput
     }) => lessonService.reorderLessons(topicId, data),
-    onSuccess: (_, { topicId }) => {
+    onMutate: async ({ topicId, data }) => {
+      const queryKey = lessonKeys.byTopic(topicId)
+      await queryClient.cancelQueries({ queryKey })
+
+      const previous = queryClient.getQueriesData({ queryKey })
+      const orderedIds = [...data.reorderData]
+        .sort((a, b) => a.newOrder - b.newOrder)
+        .map((item) => item.lessonId)
+      queryClient.setQueriesData<PaginatedResponse<Lesson>>({ queryKey }, (list) =>
+        reorderCachedList(list, orderedIds)
+      )
+      return { previous }
+    },
+    onError: (_error, _variables, context) => {
+      context?.previous.forEach(([queryKey, list]) =>
+        queryClient.setQueryData(queryKey, list)
+      )
+    },
+    onSettled: (_data, _error, { topicId }) => {
       // Invalidate and refetch lessons for this topic
       queryClient.invalidateQueries({ queryKey: lessonKeys.byTopic(topicId) })
 

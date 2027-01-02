@@ -106,7 +106,7 @@ function SortableTopicRow({
     transform,
     transition,
     isDragging,
-  } = useSortable({ id: topic._id });
+  } = useSortable({ id: topic._id, disabled: !canUpdate });
 
   const style = {
     transform: CSS.Transform.toString(transform),
@@ -132,13 +132,22 @@ function SortableTopicRow({
       style={style}
       className={isDragging ? "opacity-50" : ""}
     >
-      <TableCell className="w-12">
-        <div
-          {...attributes}
-          {...listeners}
-          className="cursor-grab active:cursor-grabbing flex items-center justify-center"
-        >
-          <GripVertical className="h-4 w-4 text-muted-foreground" />
+      <TableCell className="w-20">
+        <div className="flex items-center gap-2">
+          {canUpdate && (
+            <div
+              {...attributes}
+              {...listeners}
+              aria-label={`Drag to reorder ${getTopicName(topic)}`}
+              title="Drag to change the order"
+              className="cursor-grab touch-none rounded p-1 hover:bg-muted active:cursor-grabbing"
+            >
+              <GripVertical className="h-5 w-5 text-muted-foreground" />
+            </div>
+          )}
+          <span className="text-muted-foreground tabular-nums">
+            {topic.order}
+          </span>
         </div>
       </TableCell>
       <TableCell className="font-medium">{getTopicName(topic)}</TableCell>
@@ -242,7 +251,7 @@ export function TopicsPage() {
     refetch,
   } = useTopicsByCourse(courseId!, {
     page: currentPage,
-    limit: 20,
+    limit: 100, // the most the API allows, so a whole list can be reordered
     search: searchTerm || undefined,
     isActive: isActiveFilter === "all" ? undefined : isActiveFilter === "true",
   });
@@ -327,12 +336,12 @@ export function TopicsPage() {
   const handleDragEnd = async (event: DragEndEvent) => {
     const { active, over } = event;
 
-    if (active.id !== over?.id) {
+    if (over && active.id !== over.id) {
       const oldIndex = topicsData?.data?.items?.findIndex(
         (topic) => topic._id === active.id
       );
       const newIndex = topicsData?.data?.items?.findIndex(
-        (topic) => topic._id === over?.id
+        (topic) => topic._id === over.id
       );
 
       if (oldIndex !== undefined && newIndex !== undefined) {
@@ -469,7 +478,7 @@ export function TopicsPage() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="w-12"></TableHead>
+                      <TableHead className="w-20">Order</TableHead>
                       <TableHead>Topic Name</TableHead>
                       <TableHead>Price</TableHead>
                       <TableHead>Status</TableHead>

@@ -1,10 +1,13 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import { topicService } from "@/services/topic-service"
+import { reorderCachedList } from "@/lib/reorder"
 import type {
   CreateTopicInput,
   UpdateTopicInput,
   ReorderTopicsInput,
+  PaginatedResponse,
   PaginationParams,
+  Topic,
 } from "@/types/api"
 
 // Query keys
@@ -224,7 +227,25 @@ export const useReorderTopics = () => {
       courseId: string
       data: ReorderTopicsInput
     }) => topicService.reorderTopics(courseId, data),
-    onSuccess: (_, { courseId }) => {
+    onMutate: async ({ courseId, data }) => {
+      const queryKey = topicKeys.byCourse(courseId)
+      await queryClient.cancelQueries({ queryKey })
+
+      const previous = queryClient.getQueriesData({ queryKey })
+      const orderedIds = [...data.topicOrders]
+        .sort((a, b) => a.order - b.order)
+        .map((item) => item.topicId)
+      queryClient.setQueriesData<PaginatedResponse<Topic>>({ queryKey }, (list) =>
+        reorderCachedList(list, orderedIds)
+      )
+      return { previous }
+    },
+    onError: (_error, _variables, context) => {
+      context?.previous.forEach(([queryKey, list]) =>
+        queryClient.setQueryData(queryKey, list)
+      )
+    },
+    onSettled: (_data, _error, { courseId }) => {
       // Invalidate and refetch topics for this course
       queryClient.invalidateQueries({ queryKey: topicKeys.byCourse(courseId) })
 
