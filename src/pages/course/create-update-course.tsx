@@ -257,9 +257,10 @@ export function CreateCourse() {
       courseData?.data?.introductoryVideoUrl &&
       videosData?.data
     ) {
-      // Find the video that matches the current video URL
-      const matchingVideo = videosData.data.find(
-        (video) => video.videoUrl === courseData?.data?.introductoryVideoUrl
+      // The library lists S3 keys, while the course has a signed link to that key
+      const courseVideoUrl = courseData.data.introductoryVideoUrl;
+      const matchingVideo = videosData.data.find((video) =>
+        courseVideoUrl.includes(video.videoUrl)
       );
       if (matchingVideo) {
         form.setValue("introductoryVideoId", matchingVideo.id);
@@ -743,7 +744,7 @@ export function CreateCourse() {
                       <FormLabel>Instructor *</FormLabel>
                       <Select
                         onValueChange={field.onChange}
-                        defaultValue={field.value}
+                        value={field.value}
                       >
                         <FormControl>
                           <SelectTrigger>
@@ -966,7 +967,7 @@ export function CreateCourse() {
                       <FormLabel>Select Video</FormLabel>
                       <Select
                         onValueChange={field.onChange}
-                        defaultValue={field.value}
+                        value={field.value}
                       >
                         <FormControl>
                           <SelectTrigger>
